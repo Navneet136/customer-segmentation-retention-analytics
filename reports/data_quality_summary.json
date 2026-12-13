@@ -1,0 +1,127 @@
+{
+  "dimensions": {
+    "rows": 541909,
+    "columns": 8
+  },
+  "columns": [
+    "InvoiceNo",
+    "StockCode",
+    "Description",
+    "Quantity",
+    "InvoiceDate",
+    "UnitPrice",
+    "CustomerID",
+    "Country"
+  ],
+  "dtypes": {
+    "InvoiceNo": "object",
+    "StockCode": "object",
+    "Description": "object",
+    "Quantity": "int64",
+    "InvoiceDate": "datetime64[us]",
+    "UnitPrice": "float64",
+    "CustomerID": "float64",
+    "Country": "str"
+  },
+  "missing_values": {
+    "InvoiceNo": {
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    },
+    "StockCode": {
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    },
+    "Description": {
+      "missing_count": 1454,
+      "missing_percentage": 0.2683
+    },
+    "Quantity": {
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    },
+    "InvoiceDate": {
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    },
+    "UnitPrice": {
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    },
+    "CustomerID": {
+      "missing_count": 135080,
+      "missing_percentage": 24.9267
+    },
+    "Country": {
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    }
+  },
+  "exact_duplicate_rows": 5268,
+  "unique_counts": {
+    "InvoiceNo": 25900,
+    "CustomerID": 4372,
+    "StockCode": 4070,
+    "Country": 38
+  },
+  "cancellations": {
+    "rows_starting_with_C": 9288,
+    "unique_invoices_starting_with_C": 3836
+  },
+  "quantity_breakdown": {
+    "negative": 10624,
+    "zero": 0,
+    "positive": 531285
+  },
+  "unit_price_breakdown": {
+    "negative": 2,
+    "zero": 2515,
+    "positive": 539392
+  },
+  "missing_description_rows": 1454,
+  "missing_customer_id_rows": 135080,
+  "invoice_date_range": {
+    "min": "2010-12-01T08:26:00",
+    "max": "2011-12-09T12:50:00"
+  },
+  "quantity_range": {
+    "min": -80995.0,
+    "max": 80995.0
+  },
+  "unit_price_range": {
+    "min": -11062.06,
+    "max": 38970.0
+  },
+  "numerical_statistics": {
+    "Quantity": {
+      "count": 541909.0,
+      "mean": 9.55224954743324,
+      "std": 218.08115785023386,
+      "min": -80995.0,
+      "25%": 1.0,
+      "50%": 3.0,
+      "75%": 10.0,
+      "max": 80995.0
+    },
+    "UnitPrice": {
+      "count": 541909.0,
+      "mean": 4.611113626088514,
+      "std": 96.75985306117937,
+      "min": -11062.06,
+      "25%": 1.25,
+      "50%": 2.08,
+      "75%": 4.13,
+      "max": 38970.0
+    },
+    "CustomerID": {
+      "count": 406829.0,
+      "mean": 15287.690570239585,
+      "std": 1713.600303321598,
+      "min": 12346.0,
+      "25%": 13953.0,
+      "50%": 15152.0,
+      "75%": 16791.0,
+      "max": 18287.0
+    }
+  }
+}

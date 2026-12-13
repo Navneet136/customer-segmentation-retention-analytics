@@ -1,0 +1,138 @@
+// ============================================================================
+// Power BI DAX Measures Reference: Customer Segmentation & Retention Analytics
+// ============================================================================
+// Source Database: customer_analytics (PostgreSQL 18, schema: analytics)
+//
+// Imported Tables / Views in Power BI Model:
+//   - 'analytics dim_customer'          (customer_id, first_invoice_date, last_invoice_date)
+//   - 'analytics dim_product'           (product_key, stock_code, description)
+//   - 'analytics fact_transaction_line' (transaction_line_id, invoice_no, product_key,
+//                                        customer_id, invoice_date, quantity, unit_price,
+//                                        line_amount, country, is_cancellation,
+//                                        is_customer_identifiable, is_ordinary_purchase,
+//                                        is_unattributed_negative_quantity,
+//                                        is_negative_price_adjustment, is_zero_price)
+//   - 'analytics vw_customer_rfm'       (customer_id, recency, frequency, monetary,
+//                                        r_score, f_score, m_score, rfm_score, segment)
+//   - 'analytics vw_cohort_retention'   (cohort_month, month_number, cohort_size,
+//                                        active_customers, retention_percentage)
+//
+// Scope Distinction:
+//   - Core Sales & Order Metrics use 'analytics fact_transaction_line' filtered
+//     to is_ordinary_purchase = TRUE() (all ordinary customer purchases,
+//     including non-merchandise codes; excludes cancellations and adjustments).
+//   - RFM & Cohort Retention Metrics use 'analytics vw_customer_rfm' (4,333
+//     customers) and 'analytics vw_cohort_retention', which are restricted to
+//     qualifying merchandise purchases (excluding the 16 non-merchandise /
+//     special-pricing stock codes and bulk-reversal invoices 581483 & 541431).
+// ============================================================================
+
+
+// ----------------------------------------------------------------------------
+// 1. Core Sales & Order Metrics (Source: analytics fact_transaction_line)
+// ----------------------------------------------------------------------------
+// Note: Ordinary Purchase Value is gross ordinary purchase value, not realized
+//       net revenue, because cancellations and adjustments are excluded.
+
+Ordinary Purchase Value =
+CALCULATE(
+    SUM('analytics fact_transaction_line'[line_amount]),
+    'analytics fact_transaction_line'[is_ordinary_purchase] = TRUE()
+)
+
+Total Customers =
+CALCULATE(
+    DISTINCTCOUNT('analytics fact_transaction_line'[customer_id]),
+    'analytics fact_transaction_line'[is_ordinary_purchase] = TRUE()
+)
+
+Total Orders =
+CALCULATE(
+    DISTINCTCOUNT('analytics fact_transaction_line'[invoice_no]),
+    'analytics fact_transaction_line'[is_ordinary_purchase] = TRUE()
+)
+
+Average Order Value =
+DIVIDE(
+    [Ordinary Purchase Value],
+    [Total Orders]
+)
+
+
+// ----------------------------------------------------------------------------
+// 2. Repeat vs. One-Time Customer Metrics (Source: analytics vw_customer_rfm)
+// ----------------------------------------------------------------------------
+// Uses KEEPFILTERS so any external slicer on [frequency] is respected, and
+// counts distinct customer rows rather than transaction lines.
+
+RFM Customer Count =
+DISTINCTCOUNT('analytics vw_customer_rfm'[customer_id])
+
+Repeat Customers =
+CALCULATE(
+    DISTINCTCOUNT('analytics vw_customer_rfm'[customer_id]),
+    KEEPFILTERS('analytics vw_customer_rfm'[frequency] >= 2)
+)
+
+One-Time Customers =
+CALCULATE(
+    DISTINCTCOUNT('analytics vw_customer_rfm'[customer_id]),
+    KEEPFILTERS('analytics vw_customer_rfm'[frequency] = 1)
+)
+
+Repeat Customer Percentage =
+DIVIDE(
+    [Repeat Customers],
+    [RFM Customer Count]
+)
+
+
+// ----------------------------------------------------------------------------
+// 3. RFM Segmentation Metrics (Source: analytics vw_customer_rfm)
+// ----------------------------------------------------------------------------
+// Slice by 'analytics vw_customer_rfm'[segment] (7 validated segments across
+// 4,333 customers) or by [r_score], [f_score], [m_score], [rfm_score].
+
+Revenue by RFM Segment =
+SUM('analytics vw_customer_rfm'[monetary])
+
+Customer Count by RFM Segment =
+DISTINCTCOUNT('analytics vw_customer_rfm'[customer_id])
+
+Average Recency (Days) =
+AVERAGE('analytics vw_customer_rfm'[recency])
+
+Average Frequency (Orders) =
+AVERAGE('analytics vw_customer_rfm'[frequency])
+
+Average Monetary Value =
+AVERAGE('analytics vw_customer_rfm'[monetary])
+
+
+// ----------------------------------------------------------------------------
+// 4. Cohort Retention Metrics (Source: analytics vw_cohort_retention)
+// ----------------------------------------------------------------------------
+// Usage: Place [cohort_month] on Matrix Rows and [month_number] on Matrix
+//        Columns. HASONEVALUE([month_number]) prevents meaningless row totals
+//        across multiple month offsets.
+// Note:  December 2011 is a partial month (dataset ends 2011-12-09).
+
+Cohort Retention Percentage =
+IF(
+    HASONEVALUE('analytics vw_cohort_retention'[month_number]),
+    DIVIDE(
+        SUM('analytics vw_cohort_retention'[active_customers]),
+        SUM('analytics vw_cohort_retention'[cohort_size])
+    ),
+    BLANK()
+)
+
+Cohort Active Customers =
+SUM('analytics vw_cohort_retention'[active_customers])
+
+Cohort Initial Size =
+IF(
+    HASONEVALUE('analytics vw_cohort_retention'[cohort_month]),
+    MAX('analytics vw_cohort_retention'[cohort_size]),
+    BLANK()
+)

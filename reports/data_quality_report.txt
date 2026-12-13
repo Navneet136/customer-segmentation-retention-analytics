@@ -1,0 +1,73 @@
+========================================================================
+UCI ONLINE RETAIL - RAW DATA QUALITY INSPECTION REPORT
+========================================================================
+
+1. DATASET DIMENSIONS
+   Rows:    541,909
+   Columns: 8
+
+2. COLUMNS AND DATA TYPES
+   - InvoiceNo: object
+   - StockCode: object
+   - Description: object
+   - Quantity: int64
+   - InvoiceDate: datetime64[us]
+   - UnitPrice: float64
+   - CustomerID: float64
+   - Country: str
+
+3. MISSING VALUES (COUNT & PERCENTAGE)
+   - InvoiceNo: 0 (0.0000%)
+   - StockCode: 0 (0.0000%)
+   - Description: 1,454 (0.2683%)
+   - Quantity: 0 (0.0000%)
+   - InvoiceDate: 0 (0.0000%)
+   - UnitPrice: 0 (0.0000%)
+   - CustomerID: 135,080 (24.9267%)
+   - Country: 0 (0.0000%)
+
+4. EXACT DUPLICATE ROWS
+   Exact duplicate rows (excluding first occurrence): 5,268
+
+5. UNIQUE VALUE COUNTS
+   - InvoiceNo: 25,900
+   - CustomerID: 4,372
+   - StockCode: 4,070
+   - Country: 38
+
+6. POTENTIAL CANCELLATIONS (INVOICES STARTING WITH 'C')
+   Rows with InvoiceNo starting with 'C': 9,288
+   Unique InvoiceNo starting with 'C':   3,836
+
+7. QUANTITY SIGN BREAKDOWN (NOTE: NEGATIVE VALUES MAY BE RETURNS/ADJUSTMENTS)
+   - Negative (< 0): 10,624
+   - Zero (== 0):    0
+   - Positive (> 0): 531,285
+
+8. UNIT PRICE SIGN BREAKDOWN
+   - Negative (< 0): 2
+   - Zero (== 0):    2,515
+   - Positive (> 0): 539,392
+
+9. MISSING PRODUCT DESCRIPTIONS & CUSTOMER IDS
+   - Missing Description rows: 1,454
+   - Missing CustomerID rows:  135,080
+
+10. INVOICE DATE RANGE
+   - Min InvoiceDate: 2010-12-01T08:26:00
+   - Max InvoiceDate: 2011-12-09T12:50:00
+
+11. QUANTITY & UNIT PRICE MIN / MAX
+   - Quantity:  min=-80995.0, max=80995.0
+   - UnitPrice: min=-11062.06, max=38970.0
+
+12. BASIC NUMERICAL STATISTICS
+               Quantity      UnitPrice     CustomerID
+   count  541909.000000  541909.000000  406829.000000
+   mean        9.552250       4.611114   15287.690570
+   std       218.081158      96.759853    1713.600303
+   min    -80995.000000  -11062.060000   12346.000000
+   25%         1.000000       1.250000   13953.000000
+   50%         3.000000       2.080000   15152.000000
+   75%        10.000000       4.130000   16791.000000
+   max     80995.000000   38970.000000   18287.000000

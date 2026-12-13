@@ -1,0 +1,30 @@
+========================================================================
+UCI ONLINE RETAIL - DATA CLEANING REPORT
+========================================================================
+
+1. ROW COUNTS
+   - Original row count:            541,909
+   - Exact duplicate rows removed:  5,268
+   - Final row count:               536,641
+
+2. CLASSIFICATION FLAG COUNTS (TRUE RECORDS IN CLEANED DATASET)
+   - IsCancellation: 9,251
+   - IsCustomerIdentifiable: 401,604
+   - IsOrdinaryPurchase: 392,692
+   - IsUnattributedNegativeQuantity: 1,336
+   - IsNegativePriceAdjustment: 2
+   - IsZeroPrice: 2,510
+
+3. MISSING VALUES IN CLEANED DATASET
+   - Missing CustomerID:  135,037
+   - Missing Description: 1,454
+
+4. UNIT PRICE BREAKDOWN
+   - Positive (> 0): 534,129
+   - Zero (== 0):    2,510
+   - Negative (< 0): 2
+
+5. QUANTITY BREAKDOWN
+   - Positive (> 0): 526,054
+   - Zero (== 0):    0
+   - Negative (< 0): 10,587

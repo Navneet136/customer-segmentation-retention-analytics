@@ -1,0 +1,9 @@
+column,missing_count,missing_percentage
+InvoiceNo,0,0.0
+StockCode,0,0.0
+Description,1454,0.2683
+Quantity,0,0.0
+InvoiceDate,0,0.0
+UnitPrice,0,0.0
+CustomerID,135080,24.9267
+Country,0,0.0
