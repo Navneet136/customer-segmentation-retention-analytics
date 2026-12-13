@@ -14,13 +14,22 @@ from sqlalchemy.exc import SQLAlchemyError
 
 
 def get_database_url() -> str:
-    """Load DATABASE_URL from the environment or .env file without hardcoding."""
-    load_dotenv()
-    database_url = os.getenv("DATABASE_URL", "").strip()
+    """Load DATABASE_URL from Streamlit secrets or local .env/environment."""
+    database_url = ""
+    try:
+        if "DATABASE_URL" in st.secrets:
+            database_url = str(st.secrets["DATABASE_URL"]).strip()
+    except Exception:
+        database_url = ""
+
+    if not database_url:
+        load_dotenv()
+        database_url = os.getenv("DATABASE_URL", "").strip()
+
     if not database_url:
         raise ValueError(
-            "DATABASE_URL is not configured. Set DATABASE_URL in your .env file "
-            "or environment before launching the dashboard."
+            "DATABASE_URL is not configured. Set DATABASE_URL in Streamlit secrets "
+            "or in your local .env file / environment before launching the dashboard."
         )
     return database_url
 
