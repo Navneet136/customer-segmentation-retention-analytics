@@ -56,3 +56,8 @@ End-to-end analytics portfolio project built with **Python**, **PostgreSQL 18**,
 - **Executive Overview (`analytics.fact_transaction_line`)**: Uses `is_ordinary_purchase = TRUE` (gross ordinary purchase value, not realized net revenue; excludes cancellations and adjustments).
 - **RFM & Cohort Retention (`analytics.vw_customer_rfm`, `analytics.vw_rfm_segment_summary`, `analytics.vw_cohort_retention`)**: Restricted to **qualifying merchandise purchases** (`4,333` customers across `7` segments), excluding 16 non-merchandise/special-pricing stock codes and confirmed bulk-reversal invoices `581483` and `541431`.
 - **Partial Final Month (December 2011)**: The dataset ends on **2011-12-09**, so December 2011 is an incomplete month in both monthly sales trends and cohort retention.
+## 🚀 Live Dashboard
+
+Explore the interactive Customer Segmentation & Retention Analytics dashboard:
+
+👉 [Open Live Dashboard](https://customer-segmentation-retention-analytics-jye6ppdpkqsjngqjiqbe.streamlit.app/)
